@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Azadi | India's Journey to Freedom</title>
+
+    <style>
+        :root {
+            --s: #ff9933;
+            --g: #138808;
+            --n: #071a33;
+            --c: #fffaf2;
+            --m: #627188;
+            --l: #eadfD1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--c);
+            color: #172033;
+            font: 16px/1.6 system-ui, Segoe UI, sans-serif;
+        }
+
+        .top {
+            height: 7px;
+            background: linear-gradient(
+                90deg,
+                var(--s) 33%,
+                #fff 33% 66%,
+                var(--g) 66%
+            );
+        }
+
+        nav {
+            max-width: 1160px;
+            margin: auto;
+            padding: 22px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-weight: 900;
+            letter-spacing: 0.15em;
+            color: var(--n);
+        }
+
+        .brand i {
+            color: var(--s);
+            font-style: normal;
+        }
+
+        nav a {
+            margin-left: 22px;
+            color: inherit;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .hero {
+            max-width: 1160px;
+            margin: auto;
+            padding: 65px 25px 95px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .eyebrow,
+        .tag {
+            color: var(--g);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            font-size: 0.75rem;
+        }
+
+        .hero h1 {
+            font: 600 clamp(3.3rem, 7vw, 6.1rem) / 0.96 Georgia, serif;
+            color: var(--n);
+            margin: 18px 0;
+        }
+
+        .hero h1 em {
+            color: var(--s);
+            font-style: normal;
+        }
+
+        .hero p {
+            max-width: 570px;
+            color: var(--m);
+            font-size: 1.12rem;
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            border: 0;
+            border-radius: 30px;
+            padding: 13px 20px;
+            margin: 4px;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .primary {
+            background: var(--n);
+            color: white;
+        }
+
+        .secondary {
+            background: white;
+            color: var(--n);
+            border: 1px solid var(--l);
+        }
+
+        .visual {
+            min-height: 390px;
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(#09203888, #061326ee),
+                url('https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/1ea66d9c-d053-5a2b-afad-9178e9e80635/c66889da-a74d-56f5-8abc-370dc42769ae.jpg')
+                center / cover;
+            box-shadow: 20px 20px #ff993333;
+        }
+
+        .visual blockquote {
+            position: absolute;
+            bottom: 20px;
+            color: white;
+            font: 1.5rem Georgia, serif;
+            padding: 20px;
+        }
+
+        .visual small {
+            display: block;
+            color: #ffc27f;
+            font: 700 0.7rem system-ui;
+            margin-top: 10px;
+        }
+
+        .flag {
+            position: absolute;
+            right: 25px;
+            top: 25px;
+            width: 100px;
+            height: 66px;
+        }
+
+        .flag b {
+            display: block;
+            height: 33.3%;
+        }
+
+        .a {
+            background: var(--s);
+        }
+
+        .w {
+            background: #fff;
+            position: relative;
+        }
+
+        .z {
+            position: absolute;
+            border: 2px solid #0754a1;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            left: 38px;
+            top: 10px;
+        }
+
+        .g {
+            background: var(--g);
+        }
+
+        section.band {
+            background: var(--n);
+            color: #fff;
+            padding: 75px 25px;
+        }
+
+        .inner,
+        .story {
+            max-width: 1110px;
+            margin: auto;
+        }
+
+        .band h2,
+        .story h2 {
+            font: 600 clamp(2.4rem, 4vw, 4rem) / 1.05 Georgia, serif;
+            margin: 12px 0 35px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .stat {
+            border-top: 1px solid #ffffff44;
+            padding-top: 15px;
+        }
+
+        .stat strong {
+            font: 4rem Georgia;
+            color: #fff;
+        }
+
+        .stat p {
+            color: #c8d2dd;
+        }
+
+        .story {
+            padding: 85px 25px;
+        }
+
+        .story h2 {
+            color: var(--n);
+            max-width: 700px;
+        }
+
+        .timeline {
+            border-left: 2px solid var(--s);
+            padding-left: 30px;
+            margin: 45px 0;
+        }
+
+        .event {
+            margin: 0 0 34px;
+            max-width: 750px;
+            position: relative;
+        }
+
+        .event:before {
+            content: '';
+            position: absolute;
+            left: -39px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border: 4px solid var(--c);
+            background: var(--g);
+            border-radius: 50%;
+        }
+
+        .year {
+            color: var(--g);
+            font-weight: 900;
+            letter-spacing: 0.15em;
+            font-size: 0.78rem;
+        }
+
+        .event h3 {
+            color: var(--n);
+            margin: 4px 0;
+            font-size: 1.4rem;
+        }
+
+        .event p {
+            margin: 0;
+            color: var(--m);
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
+            margin-top: 60px;
+        }
+
+        .card {
+            padding: 24px;
+            background: #fff;
+            border: 1px solid var(--l);
+            border-radius: 17px;
+        }
+
+        .card h3 {
+            color: var(--n);
+            margin: 7px 0;
+        }
+
+        .card p {
+            color: var(--m);
+            margin: 0;
+        }
+
+        .people {
+            margin-top: 60px;
+        }
+
+        .people h3 {
+            font: 2rem Georgia;
+            color: var(--n);
+        }
+
+        .people-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .person {
+            background: #fff;
+            padding: 16px;
+            border-top: 3px solid var(--s);
+        }
+
+        .person strong {
+            display: block;
+            color: var(--n);
+        }
+
+        .person span {
+            color: var(--m);
+            font-size: 0.82rem;
+        }
+
+        .callout {
+            margin-top: 65px;
+            background: #fff5e9;
+            border: 1px solid var(--l);
+            padding: 28px;
+            border-radius: 18px;
+        }
+
+        .callout h3 {
+            color: var(--n);
+            margin: 0;
+        }
+
+        .callout p {
+            color: var(--m);
+        }
+
+        footer {
+            background: #061326;
+            color: #b8c3d0;
+            text-align: center;
+            padding: 28px;
+        }
+
+        footer strong {
+            color: #fff;
+        }
+
+        @media (max-width: 750px) {
+            nav a {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 40px;
+                gap: 40px;
+            }
+
+            .stats,
+            .detail-grid,
+            .people-list {
+                grid-template-columns: 1fr;
+            }
+
+            .visual {
+                min-height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top"></div>
+
+    <nav>
+        <div class="brand">
+            <i>अ</i> AZADI
+        </div>
+
+        <div>
+            <a href="#story">The story</a>
+            <a href="#details">More history</a>
+            <a href="#pledge">Pledge</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div>
+                <div class="eyebrow">
+                    15 August · A living history
+                </div>
+
+                <h1>
+                    Freedom is our
+                    <em>inheritance.</em>
+                </h1>
+
+                <p>
+                    India’s independence was not one event.
+                    It was a long national struggle shaped by
+                    resistance, reform, mass movements,
+                    sacrifice and negotiations.
+                </p>
+
+                <div class="buttons">
+
+                    <a class="btn primary" href="#story">
+                        Explore the journey ↓
+                    </a>
+
+                    <button
+                        class="btn secondary"
+                        onclick="this.textContent='Jai Hind! 🇮🇳'">
+                        Celebrate freedom ✦
+                    </button>
+
+                </div>
+            </div>
+
+            <div
+                class="visual"
+                aria-label="Indian flag over the Red Fort">
+
+                <div class="flag">
+
+                    <b class="a"></b>
+
+                    <b class="w">
+                        <i class="z"></i>
+                    </b>
+
+                    <b class="g"></b>
+
+                </div>
+
+                <blockquote>
+                    “At the stroke of the midnight hour…”
+
+                    <small>
+                        Jawaharlal Nehru · 15 August 1947
+                    </small>
+                </blockquote>
+
+            </div>
+
+        </section>
+
+
+        <!-- Statistics Section -->
+        <section class="band">
+
+            <div class="inner">
+
+                <div
+                    class="eyebrow"
+                    style="color:#ffb76d">
+
+                    A nation awakens
+
+                </div>
+
+                <h2>
+                    One dream.<br>
+                    Many voices.
+                </h2>
+
+                <div class="stats">
+
+                    <div class="stat">
+                        <strong>1857</strong>
+
+                        <p>
+                            The great uprising challenged
+                            Company rule.
+                        </p>
+                    </div>
+
+                    <div class="stat">
+                        <strong>1942</strong>
+
+                        <p>
+                            Quit India made immediate freedom
+                            the national demand.
+                        </p>
+                    </div>
+
+                    <div class="stat">
+                        <strong>1947</strong>
+
+                        <p>
+                            India became independent
+                            on 15 August.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Story Section -->
+        <section class="story" id="story">
+
+            <div class="eyebrow">
+                The road to freedom
+            </div>
+
+            <h2>
+                How India moved from resistance
+                to independence.
+            </h2>
+
+
+            <!-- Timeline -->
+            <div class="timeline">
+
+                <article class="event">
+
+                    <div class="year">
+                        1857
+                    </div>
+
+                    <h3>
+                        The first great uprising
+                    </h3>
+
+                    <p>
+                        Soldiers, rulers, farmers and communities
+                        rebelled against East India Company rule.
+                        Though defeated, the uprising changed the
+                        system of colonial administration and became
+                        a lasting symbol of resistance.
+                    </p>
+
+                </article>
+
+
+                <article class="event">
+
+                    <div class="year">
+                        1885
+                    </div>
+
+                    <h3>
+                        Political organisation grows
+                    </h3>
+
+                    <p>
+                        The Indian National Congress created a
+                        national platform where Indian leaders
+                        could discuss representation, rights
+                        and self-government.
+                    </p>
+
+                </article>
+
+
+                <article class="event">
+
+                    <div class="year">
+                        1905–1911
+                    </div>
+
+                    <h3>
+                        Swadeshi and boycott
+                    </h3>
+
+                    <p>
+                        The partition of Bengal sparked a movement
+                        to use Indian-made goods, boycott foreign
+                        products and connect economic self-reliance
+                        with national pride.
+                    </p>
+
+                </article>
+
+
+                <article class="event">
+
+                    <div class="year">
+                        1919
+                    </div>
+
+                    <h3>
+                        A painful turning point
+                    </h3>
+
+                    <p>
+                        The Rowlatt Acts and the Jallianwala Bagh
+                        massacre intensified opposition to British
+                        rule and drew more people into the
+                        freedom struggle.
+                    </p>
+
+                </article>
+
+
+                <article class="event">
+
+                    <div class="year">
+                        1920–1922
+                    </div>
+
+                    <h3>
+                        Non-Cooperation Movement
+                    </h3>
+
+                    <p>
+                        Mahatma Gandhi encouraged people to withdraw
+                        from colonial institutions, reject imported
+                        goods and build swaraj through non-violent
+                        action. It was suspended after violence
+                        at Chauri Chaura.
+                    </p>
+
+                </article>
+
+
+                <article class="event">
+
+                    <div class="year">
+                        1930
+                    </div>
+
+                    <h3>
+                        The Salt March
+                    </h3>
+
+                    <p>
+                        Gandhi’s march from Sabarmati to Dandi
+                        challenged the British salt law.
+                        Civil disobedience made the freedom movement
+                        visible in villages, towns and around
+                        the world.
+                    </p>
+
+                </article>
+
+
+                <article class="event">
+
+                    <div class="year">
+                        1942
+                    </div>
+
+                    <h3>
+                        Quit India
+                    </h3>
+
+                    <p>
+                        With the call “Do or Die,” the movement
+                        demanded an immediate British withdrawal.
+                        Despite arrests and repression, public
+                        resistance continued across India.
+                    </p>
+
+                </article>
+
+
+                <article class="event">
+
+                    <div class="year">
+                        1946–1947
+                    </div>
+
+                    <h3>
+                        Negotiation, Partition and freedom
+                    </h3>
+
+                    <p>
+                        After World War II, Britain faced growing
+                        pressure to leave. Negotiations, communal
+                        violence and the Mountbatten Plan led to
+                        Partition. India became independent on
+                        15 August 1947, while the moment also
+                        brought displacement and loss.
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- Details Section -->
+            <div class="detail-grid" id="details">
+
+                <div class="card">
+
+                    <div class="tag">
+                        Many forms of courage
+                    </div>
+
+                    <h3>
+                        Non-violent resistance
+                    </h3>
+
+                    <p>
+                        Boycotts, marches, strikes, constructive
+                        work and refusal to cooperate allowed
+                        millions of ordinary people to participate
+                        in the struggle.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="tag">
+                        Beyond one leader
+                    </div>
+
+                    <h3>
+                        Many communities contributed
+                    </h3>
+
+                    <p>
+                        Women, students, workers, farmers, writers,
+                        lawyers, revolutionaries, soldiers and
+                        regional leaders all shaped the movement.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="tag">
+                        A wider vision
+                    </div>
+
+                    <h3>
+                        Freedom and equality
+                    </h3>
+
+                    <p>
+                        The struggle increasingly connected
+                        political independence with civil rights,
+                        social reform, economic justice and
+                        dignity for every citizen.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="tag">
+                        A difficult legacy
+                    </div>
+
+                    <h3>
+                        Independence and Partition
+                    </h3>
+
+                    <p>
+                        The end of colonial rule created
+                        independent nations, but Partition caused
+                        mass migration and communal violence whose
+                        memories remain important to understand.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- People Section -->
+            <div class="people">
+
+                <h3>
+                    Freedom was built by many
+                </h3>
+
+                <div class="people-list">
+                    <div class="person">
+                        <strong>Subhas Chandra Bose</strong>
+                        <span>
+                            Indian National Army
+                        </span>
+                    </div>
+
+                    <div class="person">
+                        <strong>Sardar Patel</strong>
+                        <span>
+                            Organisation and integration
+                        </span>
+                    </div>
+
+                    <div class="person">
+                        <strong>Dr. B. R. Ambedkar</strong>
+                        <span>
+                            Equality and constitutional vision
+                        </span>
+                    </div>
+
+                    <div class="person">
+                        <strong>Sarojini Naidu</strong>
+                        <span>
+                            Leadership and civil disobedience
+                        </span>
+                    </div>
+
+                    <div class="person">
+                        <strong>Bhagat Singh</strong>
+                        <span>
+                            Youth resistance
+                        </span>
+                    </div>
+
+                    <div class="person">
+                        <strong>Aruna Asaf Ali</strong>
+                        <span>
+                            Quit India leadership
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Pledge Section -->
+            <div class="callout" id="pledge">
+
+                <h3>
+                    Freedom is a promise we renew.
+                </h3>
+
+                <p>
+                    Remember the struggle, protect democratic
+                    values and build a more equal, compassionate
+                    and courageous India.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <strong>Jai Hind.</strong>
+        Made with pride for India.
+    </footer>
+
+
+    <script></script>
+
+</body>
+
+</html>
